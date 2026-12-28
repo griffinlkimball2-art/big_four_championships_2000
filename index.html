@@ -60,8 +60,7 @@
   .tab-btn.active{ background:#2c2211; color:var(--gold-bright); }
   .tab-btn:hover:not(.active){ color:var(--ink); }
 
-  .tabs.country-tabs{ display:none; }
-  .tabs.country-tabs.show{ display:flex; }
+  .tabs.country-tabs{ display:flex; position:absolute; top:12px; left:12px; z-index:5; }
   .tabs.country-tabs .tab-btn{ display:flex; align-items:center; gap:6px; }
   .flag{ font-size:13px; line-height:1; }
 
@@ -239,10 +238,6 @@
       <button class="tab-btn active" data-view="mapView">Map</button>
       <button class="tab-btn" data-view="trackerView">Championship Tracker</button>
     </div>
-    <div class="tabs country-tabs show" id="countryTabs">
-      <button class="tab-btn active" data-country="us"><span class="flag">🇺🇸</span>USA</button>
-      <button class="tab-btn" data-country="ca"><span class="flag">🇨🇦</span>Canada</button>
-    </div>
     <label class="toggle">
       <input type="checkbox" id="heatToggle" checked>
       <span class="switch"></span>
@@ -254,6 +249,10 @@
 <main>
   <div class="view active" id="mapView">
     <div class="map-wrap" id="mapWrap">
+      <div class="tabs country-tabs show" id="countryTabs">
+        <button class="tab-btn active" data-country="us"><span class="flag">🇺🇸</span>USA</button>
+        <button class="tab-btn" data-country="ca"><span class="flag">🇨🇦</span>Canada</button>
+      </div>
       <svg id="map" preserveAspectRatio="xMidYMid meet"></svg>
       <div class="tooltip" id="tooltip"></div>
     </div>
